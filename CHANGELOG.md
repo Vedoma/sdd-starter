@@ -22,6 +22,16 @@ Guidance for the next entry:
   fresh [Unreleased] block above it.
 -->
 
+### Fixed
+
+- Template comments no longer point at things that are gone: the "Master Prompt MP-0x" next
+  steps now name the current commands, the brief uses the `[OPEN - REQUIRES INPUT]` marker,
+  and the backlog says delivered tasks move to `docs/plan/archive/`. The Cursor rule, the
+  issue form link and `CONTRIBUTING.md` lose an old principle count, phase count and path.
+- `docs/design/design.md`, `prompts/design.md` and `tests/README.md` no longer claim that
+  `spec-lint` checks fonts, enforces the anti-patterns or makes scenarios pass. It warns on
+  six-digit hex colors under `src/`, and checks that cited `@AC-` ids exist.
+
 ## [0.2.0] - 2026-11-26
 
 `spec-lint` grows from presence checks into the enforcement the constitution's `Status`

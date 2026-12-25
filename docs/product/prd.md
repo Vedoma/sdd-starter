@@ -153,6 +153,8 @@ The following are explicitly excluded from this product version:
 ---
 
 <!--
-NEXT STEP: When PRD is reviewed and accepted by stakeholders, generate the Technical Specification.
-Use Master Prompt MP-03 with this document as input to generate docs/spec/technical-spec.md
+NEXT STEP: When PRD is reviewed and accepted by stakeholders, write the specification (Phase 3).
+Run /spec (prompts/spec.md) with this document as input to fill docs/spec/technical-spec.md.
+Where sdd.config.yml enables them, /acceptance (prompts/acceptance.md) writes the scenarios and
+/design (prompts/design.md) fills docs/design/design.md.
 -->
