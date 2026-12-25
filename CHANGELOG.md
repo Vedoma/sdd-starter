@@ -22,6 +22,14 @@ Guidance for the next entry:
   fresh [Unreleased] block above it.
 -->
 
+### Added
+
+- A step-by-step user guide in `guide/`, in plain Markdown, which vedoma.tech will render.
+  It covers Getting Started and the whole lifecycle, one page per step, from setting up a
+  project to delivering a change. The index lists the pages still to come (Concepts,
+  Reference, Cookbook) and the rules for keeping the guide true to each release. The README
+  and `AGENTS.md` point to it. `spec-lint` does not read it.
+
 ## [0.2.0] - 2026-11-26
 
 `spec-lint` grows from presence checks into the enforcement the constitution's `Status`
