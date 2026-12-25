@@ -28,7 +28,7 @@ Guidance for the next entry:
   It covers Getting Started and the whole lifecycle, one page per step, from setting up a
   project to delivering a change. The index lists the pages still to come (Concepts,
   Reference, Cookbook) and the rules for keeping the guide true to each release. The README
-  and `AGENTS.md` point to it. `spec-lint` does not read it.
+  and `AGENTS.md` point to it. `spec-lint` does not read it. (#64)
 
 ## [0.2.0] - 2026-11-26
 
