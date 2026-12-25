@@ -12,7 +12,7 @@ Primitives/Components, Layout & Responsive, Accessibility, Content & Voice, Anti
 Design Decisions -> ADR.
 
 **Rules.**
-- Tokens and Anti-patterns are the enforceable core (spec-lint scans diffs for hardcoded
-  colors/fonts). Be concrete: name tokens, not adjectives.
+- Tokens and Anti-patterns are the core a reviewer holds the UI to (spec-lint only warns on
+  six-digit hex colors under `src/`). Be concrete: name tokens, not adjectives.
 - Mark inferred choices `[INFERRED - CONFIRM]`; escalate real trade-offs to an ADR.
 - Present as a proposal; stop for review.

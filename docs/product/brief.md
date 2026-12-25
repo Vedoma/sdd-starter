@@ -3,8 +3,8 @@
 <!-- 
 PHASE 1 — IDEA CRYSTALLIZATION
 Instructions: Fill in every section. Where information is unknown, insert:
-[OPEN QUESTION: what needs to be answered, who owns it, by when]
-Do not leave sections blank — either fill them or mark as open question.
+[OPEN - REQUIRES INPUT] followed by what needs to be answered, who owns it, and by when.
+Do not leave sections blank — either fill them or mark them as open.
 This document feeds directly into the PRD (docs/product/prd.md).
 -->
 
@@ -90,5 +90,5 @@ Format: Question | Owner | Due Date
 
 <!-- 
 NEXT STEP: When this brief is reviewed and accepted, promote it to the PRD.
-Use Master Prompt MP-02 with this document as input to generate docs/product/prd.md
+Run /prd (prompts/prd.md) with this document as input to fill docs/product/prd.md
 -->
