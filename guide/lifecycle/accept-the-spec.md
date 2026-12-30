@@ -16,9 +16,8 @@ the decision is yours.
 After the [Specification](./specification.md) is merged and its [Decisions](./decisions.md)
 are settled, and before [Planning](./planning.md): `/plan` requires an accepted spec.
 
-`[INFERRED - CONFIRM]`: the scaffold does not say whether to accept before or after the ADRs.
-Accepting after them is simpler, because each ADR adds a link to the spec, and after
-acceptance every one of those edits would be an amendment.
+Settle the ADRs first, because each one adds a link to the spec. Once the spec is accepted,
+every one of those edits would be an amendment.
 
 You are ready when:
 

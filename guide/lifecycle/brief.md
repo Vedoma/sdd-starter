@@ -120,10 +120,9 @@ agent only organised what you told it.
 - **Out-of-scope is concrete.** "Advanced features" stops nothing. "Shopping lists" does.
 - **The header is filled in.** Replace `**Date:** YYYY-MM-DD` and `**Author:** [Name]`.
   `spec-lint` fails on both as soon as the project leaves scaffold mode.
-- **Mark it accepted.** `[INFERRED - CONFIRM]`: the template defines only `Draft`, and
-  `/prd` expects an "accepted" brief without saying how acceptance is recorded. Until the
-  scaffold defines it, set `**Status:** Accepted` in the pull request that merges the
-  reviewed brief.
+- **Mark it accepted.** Set `**Status:** Accepted` in the pull request that merges the
+  reviewed brief. The template only shows `Draft`, but `/prd` expects an accepted brief, and
+  the status line is where a person or an agent can see that it is.
 
 ## Open the pull request
 
@@ -194,5 +193,6 @@ keep its headings, fill every section, and review it the same way.
 
 - **`process.prd` on** (Pantry): go to [Requirements](./requirements.md). `/prd` turns the
   accepted brief into a PRD, and `/discover` then explores the behaviour that is unclear.
-- **`process.prd` off:** go to [Specification](./specification.md). `/spec` is written to work
-  from the PRD, so give it the brief and your requirements yourself.
+- **`process.prd` off:** go to [Specification](./specification.md), and give each prompt the
+  brief and your requirements; see
+  [Working without a PRD](./set-up.md#working-without-a-prd).

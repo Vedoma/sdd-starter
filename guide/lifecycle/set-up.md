@@ -55,11 +55,13 @@ skipping any file you already have:
 
 ```bash
 git clone --depth 1 https://github.com/Vedoma/sdd-starter.git ../sdd-starter-src
-rsync -a --exclude .git --exclude guide --ignore-existing ../sdd-starter-src/ ./
+rsync -a --exclude .git --exclude guide --exclude /LICENSE --ignore-existing ../sdd-starter-src/ ./
+cp ../sdd-starter-src/LICENSE ./LICENSE-sdd-starter
 ```
 
-`--ignore-existing` keeps your own `README.md`, `LICENSE` and any other file whose path
-already exists. Two kept files need a look afterwards:
+`--ignore-existing` keeps your own `README.md` and any other file whose path already exists.
+The last command adds the scaffold's license notice next to your own `LICENSE`, if you have
+one. Two kept files need a look afterwards:
 
 - **An existing `.github/PULL_REQUEST_TEMPLATE.md`** stays yours, and `spec-lint` holds
   every pull request to *its* headings and placeholders. It also needs a **Spec Reference**
@@ -89,7 +91,7 @@ this is.
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | sdd-starter's community files, with `vedoma.tech` contact addresses | **Replace** with your own, or delete |
 | `.github/ISSUE_TEMPLATE/` | issue forms; `config.yml` links to sdd-starter's Discussions and landing page | **Edit** the links, or delete the folder |
 | `.github/assets/` | images used by the scaffold's README | **Delete** |
-| `LICENSE` | the scaffold's MIT license, `Copyright (c) 2026 Vedoma` | **Decide** your project's license. `[OPEN - REQUIRES INPUT]`: the maintainers have not yet said how adopters should keep MIT's notice for the scaffold files (for example, renamed to `LICENSE-sdd-starter`). |
+| `LICENSE` | the scaffold's MIT license, `Copyright (c) 2026 Vedoma` | **Rename** to `LICENSE-sdd-starter` and keep it: MIT asks you to keep the notice for the files that came from the scaffold. Then add a `LICENSE` of your own, if your project needs one. |
 | `docs/ecosystem/forge-md.md` | the optional forge-md handoff contract | **Delete** unless you import forge-md bundles |
 | `guide/` | this guide | **Keep** as a reference, or delete |
 
@@ -144,13 +146,6 @@ There are no team-size tiers. Pick from what the project **is**. Starting points
 
 Pantry turns on `ui`, `data`, `behavior` and `prd`.
 
-> **Check `prd` before you turn it off.** The flag only decides whether `spec-lint`
-> requires `docs/product/prd.md`. The prompts that come after the brief still read the PRD:
-> `/spec` writes the spec "from the accepted PRD", and `/discover` stops when the PRD has no
-> user stories for the capability. Without a PRD, give those prompts the brief and your
-> requirements yourself. `[OPEN - REQUIRES INPUT]`: the scaffold does not yet define a
-> path through Phases 2 and 3 for projects without a PRD.
-
 To force a single document either way, use `overrides`:
 
 ```yaml
@@ -160,6 +155,22 @@ overrides:
 
 Keep the file in **block style**, one `key: value` per line. `spec-lint` reads it without a
 YAML library and does not understand `capabilities: { ui: true }`.
+
+#### Working without a PRD
+
+`prd` is off by default. That suits a script, a library or a small internal tool. **If the
+product has users who are not you, turn it on:** the PRD is where their stories and your
+requirements get agreed and numbered.
+
+The flag only decides whether `spec-lint` requires `docs/product/prd.md`. The prompts after the
+brief still ask for the PRD, so without one you skip `/prd` and tell them what to use instead:
+
+```text
+/spec There is no PRD. Work from docs/product/brief.md and these requirements: ...
+```
+
+- **`/spec`, `/design` and `/acceptance`:** give them the brief and your requirements.
+- **`/discover`:** give it the user story you want to explore. It stops when it finds none.
 
 ### 4. Choose your agent
 

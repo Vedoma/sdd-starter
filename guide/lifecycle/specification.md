@@ -53,14 +53,15 @@ So work in this order, with one pull request for each line:
 3. **Technical spec** (`/spec`), together with the data model and API contracts, an empty
    backlog, and `SPEC_VERSION.md` filled in.
 
-`[INFERRED - CONFIRM]`: the scaffold lists the three commands without an order. This one
-follows from what each prompt reads (none of the first two needs a finished spec), from the
-rule that behaviour is agreed before anyone specs how to build it, and from the `spec-lint`
-behaviour above. Running `spec-lint` on Pantry's documents in this order passes at every step.
+The order matters for one more reason: behaviour is agreed before anyone specs how to build
+it. Neither of the first two prompts needs a finished spec, and `spec-lint` passes on Pantry's
+documents after every step.
 
 ## Inputs
 
-- `docs/product/prd.md`, accepted, and `docs/product/brief.md`.
+- `docs/product/prd.md`, accepted, and `docs/product/brief.md`. Without a PRD, use the brief and
+  your own requirements; see
+  [Working without a PRD](./set-up.md#working-without-a-prd).
 - The Discovery maps, if you made any. `/acceptance` treats them as its main source.
 - [`docs/spec/behavior/gherkin-guidelines.md`](../../docs/spec/behavior/gherkin-guidelines.md):
   how to phrase a scenario. `/acceptance` loads it for you.

@@ -93,10 +93,16 @@ Accept the spec in one pull request, and switch in the next.
 **You want to go back to `greenfield`.** Once a change has been archived you cannot: `spec-lint`
 fails on archived changes in that mode. For a large new area, open a change, or several.
 
-**`/discover` in `sustain` mode.** A Discovery map is a file under `docs/spec/`, and it is not a
-`.feature` file, so a pull request that adds one fails until a change is delivered.
-`[INFERRED - CONFIRM]`: keep the map on the change's branch or in the pull request discussion, and
-commit only the scenarios that come out of it. The scaffold does not cover this case.
+**`spec-lint` rejects a Discovery map.** `/discover` saves its map, the notes from the
+conversation, under `docs/spec/behavior/discovery/`. In `sustain` mode a pull request may add only
+new `.feature` files to `docs/spec/`, so the map fails. Keep it in the change's folder instead:
+
+```text
+/discover reminder-lead-time, and save the map as docs/changes/CHANGE-0001/discovery.md
+```
+
+Point `/acceptance` at that file too, because it looks for the map in the usual place. The scenarios
+still go to `docs/spec/behavior/`.
 
 ## Next
 

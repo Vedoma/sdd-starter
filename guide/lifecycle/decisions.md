@@ -72,7 +72,6 @@ A maintainer with write access comments on the pull request:
 | `/adr accept` | `proposed` → `accepted`; the commenter joins `decision-makers` |
 | `/adr accept supersedes ADR-0001` | Accepts this ADR and marks ADR-0001 as superseded by it |
 | `/adr reject "too expensive to host"` | `proposed` → `rejected`, with the reason |
-| `/adr deprecate "no longer used"` | `accepted` → `deprecated`, with the reason |
 
 This is a GitHub comment, not the Claude Code command of the same name. The
 [`adr-status`](../../.github/workflows/adr-status.yml) workflow picks it up, updates the
@@ -172,13 +171,11 @@ after `/adr accept supersedes ADR-NNNN`, because the pull request then contains 
 **Another required check is stuck on "Expected".** The workflow re-runs only `spec-lint`. For
 your own required checks, push an empty commit, or close and reopen the pull request.
 
-**The decision turned out to be wrong.** Do not edit the ADR. Write a new one that explains
-what changed, and accept it with `/adr accept supersedes ADR-NNNN`.
-
-**You want to deprecate an ADR without replacing it.** `/adr deprecate` acts on the one ADR
-file that the pull request changes, so it needs a pull request that already touches that file.
-`[OPEN - REQUIRES INPUT]`: the scaffold does not say what that first edit should be, given
-that accepted ADRs are otherwise never edited.
+**The decision turned out to be wrong, or no longer applies.** Do not edit the ADR. Write a
+new one that explains what changed, and accept it with `/adr accept supersedes ADR-NNNN`. Do
+the same when nothing replaces the old decision: "We no longer export to CSV" is a decision
+too, and its ADR records why. The scaffold also has an `/adr deprecate` command. This guide
+does not use it, because it needs a pull request that edits the accepted ADR first.
 
 **In `sustain` mode, `spec-lint` rejects the link you added to the spec.** Once the project
 has [switched to sustain](./sustain.md), the spec changes only when a change is delivered.

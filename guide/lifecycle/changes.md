@@ -55,7 +55,8 @@ never the number of an issue or pull request.
 
 If behaviour changes, the new scenarios go into a **new** file, such as
 `docs/spec/behavior/reminder-lead-time.feature`, in this same pull request. Existing scenarios stay
-untouched until delivery.
+untouched until delivery. If the behaviour is unclear, run `/discover` first and keep its map in the
+change's folder, as `docs/changes/CHANGE-0001/discovery.md`.
 
 When the proposal is agreed, set its status to `Accepted` in **both** `proposal.md` and the
 registry, and merge.
@@ -199,10 +200,16 @@ warning will tell you.
 **The registry and the proposal disagree.** The status is written in two places, `proposal.md` and the
 registry. Change both.
 
-**You decided not to do the change.** `[OPEN - REQUIRES INPUT]`: the scaffold has no status for a
-change that was proposed, merged and then dropped. Only a delivered change may be archived, and
-deleting one fails. Until this is settled, agree on a proposal **before** you merge it: a pull request
-that is closed without merging leaves nothing behind.
+**You decided not to do the change.** If its proposal is not merged yet, close the pull request.
+Nothing is left behind. If it is merged, withdraw the change:
+
+1. Set the status to `Withdrawn` in `proposal.md` and in the registry.
+2. Under the status, add a line that says why: `**Withdrawn:** the reminder moves to CHANGE-0004.`
+3. Leave the folder in `docs/changes/`. `spec-lint` v0.2.0 fails an archived change that was never
+   delivered, and deleting a change fails too.
+
+Leave the unfinished tasks unticked. If every box is ticked, `spec-lint` warns that the change looks
+delivered.
 
 **`spec-lint` warns that no backlog task cites an `@AC-` id.** This appears once you have moved every
 finished task out of the backlog. It is harmless here: the scenarios are built already.

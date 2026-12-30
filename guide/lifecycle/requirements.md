@@ -22,10 +22,9 @@ After the [Brief](./brief.md) is merged.
 | Discovery (`/discover`) | A capability is unclear, contested or high-risk. Never required, and best skipped for a trivial capability. |
 | Journeys | The product has flows that cross several capabilities, such as a checkout or an onboarding. Never required. |
 
-**If `process.prd` is off,** the later prompts still expect a PRD: `/spec` works "from the
-accepted PRD", and `/discover` stops when it finds no user stories for the capability. See
-the note in
-[Set up your project](./set-up.md#3-declare-the-project-in-sddconfigyml).
+**If `process.prd` is off,** skip `/prd`. The later prompts still ask for a PRD, so you give
+them the brief and your requirements instead; see
+[Working without a PRD](./set-up.md#working-without-a-prd).
 
 ## Inputs
 
@@ -154,9 +153,8 @@ That is what Discovery is for.
   99.9% uptime, AES-256 and so on). `spec-lint` does not recognise them as placeholders, so
   an example you leave in becomes a requirement.
 - **The markers are resolved,** and the header's date and author are filled in.
-- **Mark it accepted.** `[INFERRED - CONFIRM]`: as with the brief, the template defines only
-  `Draft`, while `/spec` needs an accepted PRD. Set `**Status:** Accepted` in the pull
-  request that merges it.
+- **Mark it accepted.** As with the brief, set `**Status:** Accepted` in the pull request that
+  merges it. `/spec` works from an accepted PRD.
 
 **A Discovery map:**
 
@@ -183,7 +181,8 @@ spec is filled in. A Discovery map is never checked for content.
 
 **The agent will not start.** `/prd` stops when the brief is missing or unresolved, and
 `/discover` stops when the PRD has no story for the capability. Fix the input; do not tell
-the agent to go ahead anyway.
+the agent to go ahead anyway. If your project has no PRD on purpose, put the user stories in
+the prompt.
 
 **The template's comments mention "Master Prompt MP-03".** That is out of date. The next step
 is `/acceptance`, `/design` and `/spec`.
