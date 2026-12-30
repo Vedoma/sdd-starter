@@ -105,6 +105,7 @@ docs/
   spec/behavior/discovery/   # Example Mapping residue from /discover (Phase 2, optional)
   repo-setup.md              # GitHub settings the constitution assumes
   ecosystem/forge-md.md      # OPTIONAL: forge-md interop - delete if unused
+guide/                       # human user guide to the scaffold - never part of your spec
 prompts/                     # tool-agnostic prompt bodies (one per command)
 .claude/commands/            # Claude Code command wrappers over prompts/
 .cursor/rules/               # points Cursor at this file + the constitution
