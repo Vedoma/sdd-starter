@@ -79,6 +79,7 @@ pull request that delivers a change - folding the delta in, bumping
 │   ├── repo-setup.md             ← the GitHub settings the constitution assumes
 │   ├── profiles.md               ← what capabilities/process resolve to
 │   └── ecosystem/                ← OPTIONAL: forge-md interop (delete if unused)
+├── guide/                        ← the step-by-step user guide (about the scaffold, not your project)
 ├── prompts/                      ← tool-agnostic prompt body per command
 ├── .claude/commands/             ← Claude Code command wrappers over prompts/
 ├── .cursor/rules/                ← points Cursor at AGENTS.md + constitution
@@ -185,6 +186,9 @@ cites resolves to one.
 7. **Work phase by phase** - do not implement ahead of an accepted spec. Every PR fills
    [`.github/PULL_REQUEST_TEMPLATE.md`](./.github/PULL_REQUEST_TEMPLATE.md), and CI checks
    its structure too - `gh pr create --body` skips GitHub's template injection, so copy it.
+
+The list above is the summary. The **[guide](./guide/README.md)** walks through each step
+in detail: what to run, what you get, what to review, and what CI checks at that point.
 
 ## Landing Zone for a forge-md Bundle
 
