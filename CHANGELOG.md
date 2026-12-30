@@ -17,10 +17,10 @@ The scaffold's own principles are versioned separately in
 
 - `/spec`, `/design`, `/acceptance` and `/discover` work without a PRD: when `process.prd` is
   off they use the accepted brief plus the requirements or user stories you give them, and ask
-  for those when they are missing. With `prd` on, nothing changes.
+  for those when they are missing. With `prd` on, nothing changes. (#65)
 - In `sustain` mode `/discover` saves its map as `docs/changes/CHANGE-NNNN/discovery.md`, and
   `/acceptance` looks for it there too. `spec-lint` rejected the old location outside a
-  delivery. New `.feature` files still go to `docs/spec/behavior/`.
+  delivery. New `.feature` files still go to `docs/spec/behavior/`. (#65)
 
 <!--
 Guidance for the next entry:
