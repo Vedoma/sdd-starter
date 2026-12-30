@@ -7,14 +7,17 @@ how that agreement stays honest. Lead with the behaviour and its value, not the 
 
 This is **Formulation**, the second behaviour practice: you turn the examples agreed during
 **Discovery** into concrete, checkable scenarios. If a Discovery example map exists for this
-capability (`docs/spec/behavior/discovery/<capability>.md`), it is your primary source — its
-agreed examples become scenarios and its open questions must be resolved first, not papered
-over. If none exists, formulate from the PRD's user stories directly.
+capability (`docs/spec/behavior/discovery/<capability>.md` or, when `process.mode` is
+`sustain`, also `docs/changes/CHANGE-NNNN/discovery.md` in the change's folder), it is your
+primary source — its agreed examples become scenarios and its open questions must be resolved
+first, not papered over. If none exists, formulate from the user stories directly.
 
-**Inputs.** `/acceptance <capability>`. Read any `docs/spec/behavior/discovery/<capability>.md`,
+**Inputs.** `/acceptance <capability>`. Read any Discovery map for it (paths above),
 the user stories in `docs/product/prd.md` (and `docs/product/brief.md`), the relevant part of
 the emerging `docs/spec/technical-spec.md`, `docs/spec/behavior/README.md`, and
-`constitution.md`. Load
+`constitution.md`. When the project has no PRD (`process.prd` is off in `sdd.config.yml`),
+work from the accepted brief plus the requirements or user stories the human gives you; ask
+for them if they are missing, never invent them. Load
 `docs/spec/behavior/gherkin-guidelines.md` — the vendored **format contract** — and follow
 it when phrasing scenarios (declarative, observable `Then`, concrete realistic data, one
 behaviour per scenario, `<10` steps). Gherkin is the default contract; if the project has
