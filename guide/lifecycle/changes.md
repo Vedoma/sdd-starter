@@ -210,6 +210,10 @@ Nothing is left behind. If it is merged, withdraw the change:
 4. If the proposal already added a `.feature` file, delete that file in the next pull request that
    delivers a change. Until then `spec-lint` rejects the deletion, because it edits `docs/spec/`.
 
+> **To update at the next release:** step 3 describes v0.2.0. After it, a withdrawn change moves to
+> `docs/changes/archive/` instead, and `spec-lint` accepts it there. The C8 error quoted above then
+> ends "only a Delivered or Withdrawn change is archived".
+
 Leave the unfinished tasks unticked. If every box is ticked, `spec-lint` warns that the change looks
 delivered.
 
