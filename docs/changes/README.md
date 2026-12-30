@@ -12,6 +12,9 @@ keeps an agent's working context small (it reads the active tree, not the change
              review + implement
              deliver  ->  fold the delta into docs/spec/**, bump SPEC_VERSION.md
              archive  ->  docs/changes/archive/CHANGE-NNNN/
+
+dropped after its proposal merged:
+             withdraw ->  docs/changes/archive/CHANGE-NNNN/   (as it stands, nothing folded)
 ```
 
 - **Propose:** `/change` scaffolds `CHANGE-NNNN/` from `CHANGE-0000-template/`. The delta
@@ -20,20 +23,38 @@ keeps an agent's working context small (it reads the active tree, not the change
   (and `docs/design/**`), adds a Changelog row citing `CHANGE-NNNN` to `SPEC_VERSION.md` with
   the version bump, moves the change directory to `archive/`, and sets its Status - in
   `proposal.md` and in the registry - to `Archived`.
+- **Withdraw:** when a change whose proposal has merged will not be built, one pull request
+  moves its directory to `archive/` as it stands, sets its Status - in `proposal.md` and in the
+  registry - to `Withdrawn`, and adds a line under the Status saying why and where its work
+  went: `**Withdrawn:** the reminder moves to CHANGE-0004.` Nothing is folded in, so
+  `SPEC_VERSION.md` and the spec stay as they are. (A proposal that never merged needs none of
+  this: close its pull request.)
 - **Archive, never delete.** Archived changes are the durable record of *why* the spec
-  looks the way it does; they are out of the default agent context, not gone.
+  looks the way it does - or of why it does not say what a withdrawn change proposed; they are
+  out of the default agent context, not gone.
 
-A proposal's `**Status:**` moves one way: `Proposed → Accepted → Delivered → Archived`.
-`Delivered` and `Archived` normally land in the same delivering pull request, so a change on
-the default branch is either active (`Proposed`, `Accepted`) or archived (`Delivered`,
-`Archived`). `spec-lint` fails a `Delivered` or `Archived` change outside `archive/`, an
-archived change that was never delivered, an archived change no `SPEC_VERSION.md` Changelog
-row cites, a pull request that archives a change without also changing `SPEC_VERSION.md`
-(with the citing Changelog row at the new Current Version) and the living spec, and a pull
-request that deletes a change. Editing an archived change counts as delivering it again, so
-archived records stay frozen. `Delivered` is still self-declared: a change whose every task box
-is ticked while it is still active only warns. Whether a change that shipped was ever
-delivered, and whether the folded spec edit matches the delta, are left to review.
+Withdrawing is not delivering: it does not open `docs/spec/**` to edits. If the change already
+landed a `docs/spec/behavior/*.feature` file, that file stays for now: name it in the
+`**Withdrawn:**` line and delete it in the next pull request that delivers a change. `spec-lint`
+cannot tell a scenario the withdrawn change landed from one that was accepted, so it rejects
+the deletion until then.
+
+A proposal's `**Status:**` moves one way: `Proposed → Accepted → Delivered → Archived`, or from
+`Proposed` or `Accepted` to `Withdrawn`. `Delivered` and `Archived` normally land in the same
+delivering pull request, so a change on the default branch is either active (`Proposed`,
+`Accepted`) or archived (`Delivered`, `Archived`, `Withdrawn`). `spec-lint` fails a `Delivered`
+or `Archived` change outside `archive/`, an archived change that was neither delivered nor
+withdrawn, a delivered change no `SPEC_VERSION.md` Changelog row cites, a pull request that
+delivers a change without also changing `SPEC_VERSION.md` (with the citing Changelog row at the
+new Current Version) and the living spec, and a pull request that deletes a change.
+
+Archived records stay frozen: editing a delivered change counts as delivering it again, and a
+pull request that edits an archived change and leaves it `Withdrawn` fails unless it is the one
+that moved it there - so a delivered change cannot be relabelled either. `Delivered` is still
+self-declared: a change whose every task box is ticked while it is still active only warns, and
+a `Withdrawn` change left in `docs/changes/` passes. Whether a change that shipped was ever
+delivered, whether the folded spec edit matches the delta, and whether a withdrawn change has
+its `**Withdrawn:**` line are left to review.
 
 Delivered backlog tasks move to [`docs/plan/archive/`](../plan/archive/) by the same
 principle - the active `docs/plan/backlog.md` holds only open work.
@@ -47,8 +68,9 @@ holds the project to exactly one:
   directly. A `docs/changes/CHANGE-*` directory is an error.
 - **`sustain`** — this directory's flow. `docs/spec/technical-spec.md` must declare
   `**Status:** Accepted`, and a pull request that edits `docs/spec/**` must deliver a change:
-  move its `CHANGE-NNNN/` directory to `archive/` in the same pull request. The exception is a
-  change's *new* scenarios: behaviour is specified before it is built (constitution C10), so a
+  move its `CHANGE-NNNN/` directory to `archive/` in the same pull request (moving it there as
+  `Withdrawn` does not count). The exception is a change's *new* scenarios: behaviour is
+  specified before it is built (constitution C10), so a
   `docs/spec/behavior/*.feature` file the pull request adds may land earlier, together with the
   active change whose tasks cite it. Editing or deleting an accepted scenario waits for delivery
   like the rest of the spec.
@@ -83,10 +105,10 @@ after the highest in use.
 
 Every change has a row here, active or archived; never remove one. **Status** mirrors the
 `**Status:**` line of the change's `proposal.md`, and **Delivered In** names the spec version
-(`SPEC_VERSION.md`) the change folded into. `spec-lint` fails a change directory not named
-`CHANGE-NNNN` (and any other directory here besides `archive/`), a change with no row, a row
-whose Status disagrees with the proposal, a row whose directory is gone, and an ID that is not
-`CHANGE-NNNN` or appears in more than one row.
+(`SPEC_VERSION.md`) the change folded into - empty for a withdrawn one. `spec-lint` fails a
+change directory not named `CHANGE-NNNN` (and any other directory here besides `archive/`), a
+change with no row, a row whose Status disagrees with the proposal, a row whose directory is
+gone, and an ID that is not `CHANGE-NNNN` or appears in more than one row.
 
 | ID | Title | Status | Delivered In |
 | --- | --- | --- | --- |

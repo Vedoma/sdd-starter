@@ -22,6 +22,20 @@ Guidance for the next entry:
   fresh [Unreleased] block above it.
 -->
 
+### Added
+
+- `Withdrawn` is an official status for a change that was proposed, merged and then dropped.
+  One pull request moves it to `docs/changes/archive/` as it stands, with `Withdrawn` in
+  `proposal.md` and the registry and a `**Withdrawn:**` line saying why and where its work
+  went. `spec-lint` accepts it there without a `SPEC_VERSION.md` Changelog row, a version bump
+  or a spec edit; any other undelivered status in `archive/` still fails. Withdrawing never
+  counts as delivering, so it opens nothing under `docs/spec/**`: a `.feature` file the change
+  landed early is removed by the next delivery, because `spec-lint` cannot tell whose it was. A
+  PR that edits an already archived change and leaves it `Withdrawn` fails, so a delivered
+  change cannot be relabelled. The `**Withdrawn:**` line is review-only, and a `Withdrawn`
+  change left in `docs/changes/` still passes. Constitution C3 and C8 record this and stay
+  `partial`.
+
 ## [0.2.0] - 2026-11-26
 
 `spec-lint` grows from presence checks into the enforcement the constitution's `Status`
