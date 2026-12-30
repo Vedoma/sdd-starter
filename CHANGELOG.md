@@ -34,7 +34,7 @@ Guidance for the next entry:
   PR that edits an already archived change and leaves it `Withdrawn` fails, so a delivered
   change cannot be relabelled. The `**Withdrawn:**` line is review-only, and a `Withdrawn`
   change left in `docs/changes/` still passes. Constitution C3 and C8 record this and stay
-  `partial`.
+  `partial`. (#67)
 
 ## [0.2.0] - 2026-11-26
 
