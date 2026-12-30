@@ -207,6 +207,8 @@ Nothing is left behind. If it is merged, withdraw the change:
 2. Under the status, add a line that says why: `**Withdrawn:** the reminder moves to CHANGE-0004.`
 3. Leave the folder in `docs/changes/`. `spec-lint` v0.2.0 fails an archived change that was never
    delivered, and deleting a change fails too.
+4. If the proposal already added a `.feature` file, delete that file in the next pull request that
+   delivers a change. Until then `spec-lint` rejects the deletion, because it edits `docs/spec/`.
 
 Leave the unfinished tasks unticked. If every box is ticked, `spec-lint` warns that the change looks
 delivered.
