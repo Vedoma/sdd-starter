@@ -27,7 +27,7 @@ Guidance for the next entry:
 - `/adr accept`, `/adr reject` and `/adr deprecate` write their line inside
   `## Status history` when an ADR keeps the template's comment. The comment names that
   heading, so the line landed above the section. An ADR that has the comment but no section
-  is now reported as missing it.
+  is now reported as missing it. (#66)
 
 ## [0.2.0] - 2026-11-26
 
