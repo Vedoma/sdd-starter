@@ -22,6 +22,13 @@ Guidance for the next entry:
   fresh [Unreleased] block above it.
 -->
 
+### Fixed
+
+- `/adr accept`, `/adr reject` and `/adr deprecate` write their line inside
+  `## Status history` when an ADR keeps the template's comment. The comment names that
+  heading, so the line landed above the section. An ADR that has the comment but no section
+  is now reported as missing it.
+
 ## [0.2.0] - 2026-11-26
 
 `spec-lint` grows from presence checks into the enforcement the constitution's `Status`
