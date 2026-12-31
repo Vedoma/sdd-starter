@@ -11,8 +11,9 @@ data-pipeline profiles — see sdd.config.yml. If your profile does not require 
 this file or keep only sections 1, 5, and 6.
 
 Rules:
-- Sections 2 (Tokens) and 7 (Anti-patterns) are machine-checkable — spec-lint scans diffs
-  for hardcoded colors/fonts. Be concrete: name tokens, not adjectives.
+- Sections 2 (Tokens) and 7 (Anti-patterns) are what a reviewer holds the UI to. spec-lint
+  covers one symptom: it warns on six-digit hex colors in style and script files under src/.
+  Be concrete: name tokens, not adjectives.
 - Escalate real design trade-offs to an ADR (docs/adr/), linked from section 8.
 - Mark inferred choices [INFERRED - CONFIRM] and gaps [OPEN - REQUIRES INPUT].
 -->
@@ -33,7 +34,8 @@ Rules:
 
 <!--
 The single source of visual values. NEVER hardcode these in components — reference the
-token. spec-lint flags raw hex colors and font names in the diff.
+token. spec-lint warns on six-digit hex colors under src/; other color formats, fonts and
+spacing are left to review.
 -->
 
 ### Color
@@ -99,7 +101,7 @@ token. spec-lint flags raw hex colors and font names in the diff.
 
 ## 7. Anti-patterns
 
-<!-- The "never do" list. spec-lint and review enforce these. -->
+<!-- The "never do" list. Review enforces it; spec-lint only warns on six-digit hex colors. -->
 
 - No hardcoded colors, fonts, or shadows — reference a token from section 2.
 - No new font families beyond `font.sans` / `font.mono`.

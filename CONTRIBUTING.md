@@ -23,7 +23,7 @@ Everything below is the mechanics of *how* to contribute - not what the rules ar
   improvement, better CI checks, tighter enforcement of an existing principle. Use the
   Feature request issue form, or start a Discussion if the shape isn't obvious yet.
 - **Adopt the scaffold and share what happened** - Discussions are the place for
-  "here's how we adapted `.sdd/` for our team". This is genuinely useful feedback.
+  "here's how we adapted `sdd-starter` for our team". This is genuinely useful feedback.
 
 Please **search open issues and discussions first** to avoid duplicates.
 

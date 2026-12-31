@@ -13,6 +13,15 @@ The scaffold's own principles are versioned separately in
 
 ## [Unreleased]
 
+### Changed
+
+- `/spec`, `/design`, `/acceptance` and `/discover` work without a PRD: when `process.prd` is
+  off they use the accepted brief plus the requirements or user stories you give them, and ask
+  for those when they are missing. With `prd` on, nothing changes. (#65)
+- In `sustain` mode `/discover` saves its map as `docs/changes/CHANGE-NNNN/discovery.md`, and
+  `/acceptance` looks for it there too. `spec-lint` rejected the old location outside a
+  delivery. New `.feature` files still go to `docs/spec/behavior/`. (#65)
+
 <!--
 Guidance for the next entry:
 
@@ -40,6 +49,21 @@ Guidance for the next entry:
   change cannot be relabelled. The `**Withdrawn:**` line is review-only, and a `Withdrawn`
   change left in `docs/changes/` still passes. Constitution C3 and C8 record this and stay
   `partial`. (#67)
+
+### Fixed
+
+- Template comments no longer point at things that are gone: the "Master Prompt MP-0x" next
+  steps now name the current commands, the brief uses the `[OPEN - REQUIRES INPUT]` marker,
+  and the backlog says delivered tasks move to `docs/plan/archive/`. The Cursor rule, the
+  issue form link and `CONTRIBUTING.md` lose an old principle count, phase count and path.
+  (#63)
+- `docs/design/design.md`, `prompts/design.md` and `tests/README.md` no longer claim that
+  `spec-lint` checks fonts, enforces the anti-patterns or makes scenarios pass. It warns on
+  six-digit hex colors under `src/`, and checks that cited `@AC-` ids exist. (#63)
+- `/adr accept`, `/adr reject` and `/adr deprecate` write their line inside
+  `## Status history` when an ADR keeps the template's comment. The comment names that
+  heading, so the line landed above the section. An ADR that has the comment but no section
+  is now reported as missing it. (#66)
 
 ## [0.2.0] - 2026-11-26
 
