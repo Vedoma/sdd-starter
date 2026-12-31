@@ -6,10 +6,11 @@ non-functionals — these Gherkin `*.feature` files say *how it must behave*, as
 examples a human can review and a machine can run.
 
 They are **authored during Specification, before the code**, from the user stories in the
-PRD. `/implement` (Phase 6) then makes them pass. That ordering is the point: it is what
-constitution clause **C5** ("tests derived from acceptance criteria, not from the
-implementation") looks like when it is real instead of an honour system. A scenario that
-exists before the code cannot be reverse-engineered from it.
+PRD or, when the project has no PRD, the ones the human gives. `/implement` (Phase 6) then
+makes them pass. That ordering is the point: it is what constitution clause **C5** ("tests
+derived from acceptance criteria, not from the implementation") looks like when it is real
+instead of an honour system. A scenario that exists before the code cannot be
+reverse-engineered from it.
 
 What earns this layer its keep is not the automation — it is the **shared agreement on
 behaviour** captured as concrete examples, and the value that behaviour delivers. Automation
@@ -26,7 +27,7 @@ and only the middle one is about writing Gherkin:
 
 | Practice | The point | Phase | Command | Output |
 | --- | --- | --- | --- | --- |
-| **Discovery** | Build shared understanding by talking through concrete examples; surface the questions. | 2, with the PRD | [`/discover`](../../../prompts/discover.md) | an example map ([`discovery/`](./discovery/)) |
+| **Discovery** | Build shared understanding by talking through concrete examples; surface the questions. | 2, with the PRD | [`/discover`](../../../prompts/discover.md) | an example map ([`discovery/`](./discovery/); in `sustain` mode, the change's `discovery.md`) |
 | **Formulation** | Write the agreed examples as concrete, checkable scenarios. | 3, with the spec | [`/acceptance`](../../../prompts/acceptance.md) | `*.feature` scenarios |
 | **Automation** | Make the system actually do it — selectively. | 6 | [`/implement`](../../../prompts/implement.md) | [`tests/`](../../../tests/) |
 

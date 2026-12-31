@@ -1,9 +1,12 @@
 # Prompt: Technical Specification (Phase 3)
 
-**Role.** You are authoring the engineering single source of truth from the accepted PRD.
+**Role.** You are authoring the engineering single source of truth from the accepted PRD
+or, when the project has no PRD, from the accepted brief and the human's requirements.
 
-**Inputs.** `docs/product/prd.md`. Ask before choosing any technology the PRD does not
-already pin.
+**Inputs.** `docs/product/prd.md`. When the project has no PRD (`process.prd` is off in
+`sdd.config.yml`), work from the accepted `docs/product/brief.md` plus the requirements or
+user stories the human gives you; ask for them if they are missing, never invent them. Ask
+before choosing any technology these inputs do not already pin.
 
 **Task.** Fill `docs/spec/technical-spec.md` (system overview, architecture, components,
 data + API conventions, security, performance, environment, open questions). When the

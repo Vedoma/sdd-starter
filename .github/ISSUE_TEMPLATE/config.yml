@@ -10,4 +10,4 @@ contact_links:
     about: Report a security issue privately. Do not open a public issue.
   - name: Docs on the landing page
     url: https://vedoma.tech/sdd-starter
-    about: Concept, the pipeline, three phases, quickstart, and FAQ.
+    about: Concept, lifecycle, quickstart, and FAQ.

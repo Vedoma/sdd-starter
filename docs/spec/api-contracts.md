@@ -261,7 +261,7 @@ curl https://api.[domain]/v1/resources?limit=20&status=published \
 
 <!--
 Replace this block with the full OpenAPI YAML for your API.
-Generate using Master Prompt MP-05 from the Tech Spec.
+Generate it from the Tech Spec with /spec (prompts/spec.md).
 You can paste the output into https://editor.swagger.io to validate.
 -->
 

@@ -230,7 +230,7 @@ See SPEC_VERSION.md, "Two version records".
 
 <!--
 NEXT STEPS:
-1. Generate docs/spec/data-model.md using Master Prompt MP-04
-2. Generate docs/spec/api-contracts.md using Master Prompt MP-05
-3. For each [ADR CANDIDATE] note above, generate an ADR using Master Prompt MP-06
+1. If the project has a data model, fill docs/spec/data-model.md: /spec (prompts/spec.md) covers it
+2. If the project has an API, fill docs/spec/api-contracts.md: /spec covers it too
+3. For each [ADR CANDIDATE] note above, record an ADR with /adr (prompts/adr.md)
 -->
