@@ -32,7 +32,7 @@ Guidance for the next entry:
   delivery. New `.feature` files still go to `docs/spec/behavior/`. (#65)
 - The lifecycle tables in `AGENTS.md` and `README.md`, and the next step in
   `docs/product/prd.md`, list the Phase 3 commands in the order to run them: `/acceptance`,
-  `/design`, then `/spec`.
+  `/design`, then `/spec`. (#68)
 
 ### Added
 
