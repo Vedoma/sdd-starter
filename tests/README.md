@@ -38,8 +38,10 @@ agreement honest over time, and you do it **selectively**:
   definitions to hit a coverage number — that is the automation-first anti-pattern BDD warns
   against.
 
-The discipline `spec-lint` enforces is that the scenarios a task *cites* pass — not that
-every scenario in the tree is wired to a runner.
+The discipline is that the scenarios a task *cites* pass — not that every scenario in the
+tree is wired to a runner. `spec-lint` checks only that each `@AC-` id cited in the backlog
+resolves to a real scenario; it never runs one. Whether they pass is up to your own
+acceptance-test workflow and the reviewer.
 
 ## Acceptance tests and Gherkin
 

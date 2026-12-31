@@ -10,7 +10,7 @@ Rules:
 - Every task MUST have 2–5 verifiable acceptance criteria (binary checkboxes)
 - Tasks for AI-assisted implementation MUST include "Do Not" constraints
 - BLOCKING tasks must be completed before their dependents can start
-- Task IDs are sequential and never reused; closed tasks stay in the backlog
+- Task IDs are sequential and never reused; delivered tasks move to docs/plan/archive/
 -->
 
 **Spec Version:** [x.x] | **Last Updated:** YYYY-MM-DD
