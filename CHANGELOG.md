@@ -35,9 +35,13 @@ Guidance for the next entry:
 
 - A step-by-step user guide in `guide/`, in plain Markdown, which vedoma.tech will render.
   It covers Getting Started and the whole lifecycle, one page per step, from setting up a
-  project to delivering a change. The index lists the pages still to come (Concepts,
-  Reference, Cookbook) and the rules for keeping the guide true to each release. The README
+  project to delivering a change. The index lists the pages still to come (Reference,
+  Cookbook) and the rules for keeping the guide true to each release. The README
   and `AGENTS.md` point to it. `spec-lint` does not read it. (#64)
+- The guide's Concepts section: nine pages on the ideas behind the lifecycle, from the
+  specification and the constitution's Status column to process modes, ADRs, changes and the
+  human checkpoints. Each says why the scaffold works that way, what is checked and what is left
+  to review.
 - `Withdrawn` is an official status for a change that was proposed, merged and then dropped.
   One pull request moves it to `docs/changes/archive/` as it stands, with `Withdrawn` in
   `proposal.md` and the registry and a `**Withdrawn:**` line saying why and where its work
