@@ -41,7 +41,7 @@ Guidance for the next entry:
 - The guide's Concepts section: nine pages on the ideas behind the lifecycle, from the
   specification and the constitution's Status column to process modes, ADRs, changes and the
   human checkpoints. Each says why the scaffold works that way, what is checked and what is left
-  to review.
+  to review. (#69)
 - `Withdrawn` is an official status for a change that was proposed, merged and then dropped.
   One pull request moves it to `docs/changes/archive/` as it stands, with `Withdrawn` in
   `proposal.md` and the registry and a `**Withdrawn:**` line saying why and where its work
