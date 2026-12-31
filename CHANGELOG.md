@@ -30,6 +30,17 @@ Guidance for the next entry:
   Reference, Cookbook) and the rules for keeping the guide true to each release. The README
   and `AGENTS.md` point to it. `spec-lint` does not read it. (#64)
 
+### Fixed
+
+- Template comments no longer point at things that are gone: the "Master Prompt MP-0x" next
+  steps now name the current commands, the brief uses the `[OPEN - REQUIRES INPUT]` marker,
+  and the backlog says delivered tasks move to `docs/plan/archive/`. The Cursor rule, the
+  issue form link and `CONTRIBUTING.md` lose an old principle count, phase count and path.
+  (#63)
+- `docs/design/design.md`, `prompts/design.md` and `tests/README.md` no longer claim that
+  `spec-lint` checks fonts, enforces the anti-patterns or makes scenarios pass. It warns on
+  six-digit hex colors under `src/`, and checks that cited `@AC-` ids exist. (#63)
+
 ## [0.2.0] - 2026-11-26
 
 `spec-lint` grows from presence checks into the enforcement the constitution's `Status`
