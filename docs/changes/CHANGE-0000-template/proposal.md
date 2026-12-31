@@ -1,6 +1,6 @@
 # CHANGE-NNNN: [Title]
 
-**Status:** Proposed  <!-- Proposed -> Accepted -> Delivered -> Archived (see docs/changes/README.md) -->
+**Status:** Proposed  <!-- Proposed -> Accepted -> Delivered -> Archived, or Withdrawn if it will not be built (see docs/changes/README.md) -->
 **Author:** [name] | **Date:** YYYY-MM-DD
 
 ## Why

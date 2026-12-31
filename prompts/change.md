@@ -28,4 +28,9 @@ change touches UI.
   citing `CHANGE-NNNN` (with both version records bumped), moves the directory to
   `docs/changes/archive/`, and sets its Status to `Archived` in `proposal.md` and the
   registry. `spec-lint` fails a delivery that skips any of those.
+- If a change whose proposal has merged will not be built, withdraw it instead of deleting it:
+  move the directory to `docs/changes/archive/` as it stands, set its Status to `Withdrawn` in
+  `proposal.md` and the registry, and add a `**Withdrawn:**` line saying why and where its work
+  went. That is not a delivery - leave `SPEC_VERSION.md` and `docs/spec/**` alone
+  (`docs/changes/README.md` → "Withdraw").
 - Keep the delta minimal and reversible. Present as a proposal; stop for review.

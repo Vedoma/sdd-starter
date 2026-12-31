@@ -465,13 +465,13 @@ if (!SCAFFOLD) lintBehaviourCoverage()
 // accepted spec only through docs/changes/CHANGE-NNNN deltas. Running both at once is how an
 // accepted spec gets edited silently, so each mode rejects the other's artifacts.
 const MODES = ['greenfield', 'sustain']
-// A path inside an archived change: what a delivering PR adds (section 12). And one inside an
-// active change.
-const ARCHIVED_CHANGE_PATH = /^docs\/changes\/archive\/CHANGE-\d{4}\//
+// A path inside an archived change: what a delivering PR adds, and a withdrawing one (section
+// 12). And one inside an active change.
+const ARCHIVED_CHANGE_PATH = /^docs\/changes\/archive\/(CHANGE-\d{4})\//
 const ACTIVE_CHANGE_PATH = /^docs\/changes\/CHANGE-\d{4}\//
 
-// Change directories: active (docs/changes/) and delivered (docs/changes/archive/). The
-// shipped template is not a change.
+// Change directories: active (docs/changes/) and delivered or withdrawn (docs/changes/archive/).
+// The shipped template is not a change.
 function changeDirs() {
   const list = (base, archived) =>
     existsSync(base)
@@ -484,6 +484,9 @@ function changeDirs() {
 
 // The first `**Status:** <word>` in a document - its header block - e.g. "Draft".
 const docStatus = (txt) => ((txt || '').match(/\*\*Status:\*\*\s*([A-Za-z]+)/) || [])[1]
+
+// Whether an archived change was dropped rather than delivered (section 12).
+const isWithdrawn = (id) => /^withdrawn$/i.test(docStatus(read(`docs/changes/archive/${id}/proposal.md`)) || '')
 
 function lintProcessMode() {
   const cfg = read('sdd.config.yml')
@@ -522,7 +525,15 @@ function lintProcessMode() {
     // a *.feature file the PR adds under docs/spec/behavior/ may land ahead of delivery, in a PR
     // that also works on an active change. Editing or deleting an accepted scenario, or any other
     // file there, still waits for delivery like the rest of the spec.
-    const delivers = CHANGED.some((p) => ARCHIVED_CHANGE_PATH.test(p) && existsSync(p))
+    // Withdrawing a change archives it too, but folds nothing in, so it never counts as delivery.
+    // That holds even for deleting a scenario the withdrawn change landed early: nothing spec-lint
+    // can see says whose scenario a deleted file was - its content is gone, and the change's own
+    // documents are editable in the same PR - so the exemption could remove an accepted one.
+    const archivedHere = new Set(
+      CHANGED.filter((p) => existsSync(p)).map((p) => (p.match(ARCHIVED_CHANGE_PATH) || [])[1]).filter(Boolean)
+    )
+    const withdrawn = [...archivedHere].filter(isWithdrawn)
+    const delivers = archivedHere.size > withdrawn.length
     const withChange = CHANGED.some((p) => ACTIVE_CHANGE_PATH.test(p) && existsSync(p))
     const newScenario = (p) => /^docs\/spec\/behavior\/.+\.feature$/.test(p) && ADDED.includes(p)
     const specEdits = CHANGED.filter((p) => p.startsWith('docs/spec/') && !(withChange && newScenario(p)))
@@ -530,7 +541,11 @@ function lintProcessMode() {
       const shown = specEdits.slice(0, 3).join(', ') + (specEdits.length > 3 ? `, +${specEdits.length - 3} more` : '')
       err(
         'C3',
-        `this PR edits the living spec (${shown}) without delivering a change - in sustain mode docs/spec/** changes only in the PR that folds a change's delta in and moves it to docs/changes/archive/ (docs/changes/README.md, "Deliver"); only a new scenario file (docs/spec/behavior/*.feature, added by this PR) may land earlier, together with its active change`
+        `this PR edits the living spec (${shown}) without delivering a change - in sustain mode docs/spec/** changes only in the PR that folds a change's delta in and moves it to docs/changes/archive/ (docs/changes/README.md, "Deliver"); only a new scenario file (docs/spec/behavior/*.feature, added by this PR) may land earlier, together with its active change${
+          withdrawn.length
+            ? `. Withdrawing ${withdrawn.join(', ')} is not a delivery: leave docs/spec/** as it is, and remove a scenario it landed early in the next PR that delivers a change`
+            : ''
+        }`
       )
     }
   }
@@ -786,6 +801,13 @@ lintChangeRegistry()
 // self-declared, so the one mechanical hint that a change shipped without being delivered - every
 // task box ticked while it is still active - only warns. There is no warning for a change left
 // Accepted too long: a proposal's only date is when it was written.
+//
+// A change that merged and was then dropped ends as Withdrawn instead: the PR that withdraws it
+// moves it to archive/ as it stands. It amends nothing, so it needs no Changelog row, version
+// bump or spec edit. Only that move is exempt: a PR that edits a change already in archive/ and
+// leaves it Withdrawn fails, or a delivered change could be relabelled and its record rewritten.
+// The **Withdrawn:** line (why, and where the work went) is review's job, and a Withdrawn change
+// still sitting in docs/changes/ passes.
 function lintChangeLifecycle() {
   const log = read('SPEC_VERSION.md') || ''
   const changelog = tableRows(sectionBody(log, /changelog/i), ['version'])
@@ -796,6 +818,7 @@ function lintChangeLifecycle() {
     const status = docStatus(read(`${c.path}/proposal.md`))
     if (!status) continue // section 11 reports the missing Status
     const delivered = /^(delivered|archived)$/i.test(status)
+    const withdrawn = c.archived && isWithdrawn(c.name)
     const boxes = [...(read(`${c.path}/tasks.md`) || '').matchAll(/^\s*-\s*\[([ xX])\]/gm)].map((m) => m[1] !== ' ')
     if (!c.archived && !delivered && boxes.length && boxes.every(Boolean))
       warn(
@@ -807,9 +830,9 @@ function lintChangeLifecycle() {
         'C8',
         `${c.path} is ${status} but still sits outside docs/changes/archive/ - move it to docs/changes/archive/${c.name} in the PR that delivers it`
       )
-    if (c.archived && !delivered)
-      err('C8', `${c.path} is archived, but its proposal.md says "${status}" - only a Delivered change is archived`)
-    if (c.archived && !cited(c.name))
+    if (c.archived && !delivered && !withdrawn)
+      err('C8', `${c.path} is archived, but its proposal.md says "${status}" - only a Delivered or Withdrawn change is archived`)
+    if (c.archived && !withdrawn && !cited(c.name))
       err(
         'C3',
         `${c.path} is archived, but SPEC_VERSION.md has no Changelog row referencing ${c.name} - delivering a change records its amendment and version bump there (SPEC_VERSION.md, "Amendment Process")`
@@ -829,6 +852,14 @@ function lintChangeLifecycle() {
     )
   )
   for (const id of archivedHere) {
+    if (isWithdrawn(id)) {
+      if (!ADDED.includes(`docs/changes/archive/${id}/proposal.md`))
+        err(
+          'C3',
+          `this PR edits docs/changes/archive/${id}, which was already archived, and its proposal.md says "Withdrawn" - a change is withdrawn in the PR that moves it to docs/changes/archive/; after that its record is frozen, and a delivered change cannot become Withdrawn`
+        )
+      continue
+    }
     if (!CHANGED.includes('SPEC_VERSION.md'))
       err('C3', `this PR archives ${id} without changing SPEC_VERSION.md - delivery adds its Changelog row and version bump in the same PR`)
     const rows = citing(id)
