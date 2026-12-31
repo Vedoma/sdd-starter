@@ -1,5 +1,6 @@
-// Tests for spec-lint's ADR registry and merge gate (scripts/spec-lint.mjs, section 3) and
-// the registry update in .github/scripts/adr-status.mjs that has to keep it green.
+// Tests for spec-lint's ADR registry and merge gate (scripts/spec-lint.mjs, section 3), the
+// registry update in .github/scripts/adr-status.mjs that has to keep it green, and the
+// `## Status history` line that script writes.
 //
 // These test the scaffold's own tooling, not your project: each case runs spec-lint on a
 // minimal filled-in project (see spec-lint-fixture.mjs). Stock Node only: `node --test`.
@@ -50,8 +51,9 @@ test('known gap (C4): a status edited to accepted by hand passes', () => {
   assert.equal(r.code, 0, r.out)
 })
 
-// Runs adr-status.mjs on `files` as the /adr workflow would and returns the files afterwards.
-function adrCommand(files, comment, adrFile) {
+// Runs adr-status.mjs on `files` as the /adr workflow would and returns its output and the
+// files afterwards.
+function adrStatus(files, comment, adrFile) {
   const dir = mkdtempSync(join(tmpdir(), 'adr-status-'))
   try {
     for (const [p, c] of Object.entries(files)) {
@@ -65,11 +67,17 @@ function adrCommand(files, comment, adrFile) {
       encoding: 'utf8',
       env: { PATH: process.env.PATH, COMMENT_BODY: comment, ADR_FILE: adrFile, ACTOR: 'maintainer', PR_NUMBER: '7', DATE: '2026-09-24' },
     })
-    assert.match(r.stdout, /^ok=true/m, r.stdout)
-    return Object.fromEntries(Object.keys(files).map((p) => [p, readFileSync(join(dir, p), 'utf8')]))
+    return { out: r.stdout + r.stderr, files: Object.fromEntries(Object.keys(files).map((p) => [p, readFileSync(join(dir, p), 'utf8')])) }
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+}
+
+// The same for a command that must succeed: returns just the files.
+function adrCommand(...args) {
+  const r = adrStatus(...args)
+  assert.match(r.out, /^ok=true/m, r.out)
+  return r.files
 }
 
 test('/adr accept supersedes keeps spec-lint green, with or without a Superseded By column', () => {
@@ -88,4 +96,64 @@ test('the registry row is rewritten cell by cell, keeping its spacing and CRLF',
   assert.match(after['docs/adr/README.md'], /\| ADR-0001 \| Title {3}\| accepted \| 2026-01-01 \| ada {3}\| {3}\|\r\n/)
   assert.doesNotMatch(after['docs/adr/README.md'], /[^\r]\n/)
   assert.deepEqual(errorLines(lint({ files: after }).out), [])
+})
+
+// The part of the ADR template's comment that names the section, as the starter ships it, plus
+// a line that starts with the heading text: neither is the heading.
+const COMMENT = `<!--
+The "## Status history" log below records every transition with who/when/why -
+the /adr slash-command workflow appends to it automatically. Its section starts with
+## Status history
+-->
+
+`
+const HISTORY = '## Status history\n\n- 2026-01-01 - proposed by @ada\n'
+const historyAdr = ({ n = '0001', status, date = '2026-01-01', makers = 'ada', comment = '', history = HISTORY }) =>
+  `---\nstatus: '${status}'\ndate: ${date}\ndecision-makers: [${makers}]\n---\n\n# ADR-${n}: A decision\n\n${comment}${history}\n## Context\n\nWhy.\n`
+const ADR1 = 'docs/adr/ADR-0001-decision.md'
+const ADR2 = 'docs/adr/ADR-0002-decision.md'
+
+for (const [name, comment] of [['kept', COMMENT], ['removed', '']]) {
+  test(`/adr writes its line inside Status history with the template comment ${name}`, () => {
+    for (const [command, from, to, makers, line] of [
+      ['/adr accept', 'proposed', 'accepted', 'ada, maintainer', 'accepted by @maintainer (#7)'],
+      ['/adr accept', 'accepted', 'accepted', 'ada, maintainer', 'also accepted by @maintainer (#7)'],
+      ['/adr reject "too slow"', 'proposed', 'rejected', 'ada', 'rejected by @maintainer (#7): too slow'],
+      ['/adr deprecate "unused"', 'accepted', 'deprecated', 'ada', 'deprecated by @maintainer (#7): unused'],
+    ]) {
+      const after = adrCommand({ [ADR1]: historyAdr({ status: from, comment }) }, command, ADR1)
+      // A co-acceptance leaves the acceptance date alone; every other transition sets it.
+      const date = from === to ? '2026-01-01' : '2026-09-24'
+      const expected = historyAdr({ status: to, date, makers, comment, history: `${HISTORY}- 2026-09-24 - ${line}\n` })
+      assert.equal(after[ADR1], expected, `${command} on ${from}`)
+    }
+  })
+
+  test(`/adr accept supersedes writes inside Status history of both files with the template comment ${name}`, () => {
+    const files = { [ADR1]: historyAdr({ status: 'accepted', comment }), [ADR2]: historyAdr({ n: '0002', status: 'proposed', comment }) }
+    const after = adrCommand(files, '/adr accept supersedes ADR-0001', ADR2)
+    assert.equal(after[ADR2], historyAdr({ n: '0002', status: 'accepted', date: '2026-09-24', makers: 'ada, maintainer', comment, history: `${HISTORY}- 2026-09-24 - accepted by @maintainer (#7)\n` }))
+    assert.equal(after[ADR1], historyAdr({ status: 'superseded by ADR-0002', date: '2026-09-24', comment, history: `${HISTORY}- 2026-09-24 - superseded by ADR-0002 (#7)\n` }))
+  })
+
+  test(`/adr reports a missing Status history section with the template comment ${name}`, () => {
+    const missing = historyAdr({ status: 'proposed', comment, history: '' })
+    const r = adrStatus({ [ADR1]: missing }, '/adr accept', ADR1)
+    assert.match(r.out, /^ok=false$/m)
+    assert.match(r.out, /^error=ADR-0001-decision\.md has no Status history section/m)
+    assert.equal(r.files[ADR1], missing)
+
+    // The superseded ADR is checked too, and is left alone.
+    const target = historyAdr({ status: 'accepted', comment, history: '' })
+    const s = adrStatus({ [ADR1]: target, [ADR2]: historyAdr({ n: '0002', status: 'proposed', comment }) }, '/adr accept supersedes ADR-0001', ADR2)
+    assert.match(s.out, /^ok=false$/m)
+    assert.match(s.out, /^error=ADR-0001 has no Status history section/m)
+    assert.equal(s.files[ADR1], target)
+  })
+}
+
+test('a comment inside Status history that quotes a heading does not end the section', () => {
+  const history = `${HISTORY}\n<!--\n## Context comes next\n-->\n`
+  const after = adrCommand({ [ADR1]: historyAdr({ status: 'proposed', history }) }, '/adr reject', ADR1)
+  assert.equal(after[ADR1], historyAdr({ status: 'rejected', date: '2026-09-24', history: `${history}- 2026-09-24 - rejected by @maintainer (#7)\n` }))
 })

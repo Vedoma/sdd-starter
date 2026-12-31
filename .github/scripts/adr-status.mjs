@@ -115,12 +115,23 @@ function addDecisionMaker(content, actor) {
   return { content: block + content.slice(fm.end), added: true }
 }
 
+// The content with HTML comments replaced by spaces, so offsets still hold. The ADR template's
+// own comment names "## Status history", and authors may keep it.
+function withoutComments(content) {
+  return content.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))
+}
+
+// Offset of the Status history heading: at the start of a line and outside comments. -1 if none.
+const HISTORY_HEADING = '## Status history'
+function historyIndex(content) {
+  return withoutComments(content).search(new RegExp(`^${HISTORY_HEADING}`, 'm'))
+}
+
 function appendHistory(content, line) {
-  const heading = '## Status history'
-  const idx = content.indexOf(heading)
+  const idx = historyIndex(content)
   if (idx === -1) throw new Error('no Status history section')
-  const after = idx + heading.length
-  const nextIdx = content.indexOf('\n## ', after)
+  const after = idx + HISTORY_HEADING.length
+  const nextIdx = withoutComments(content).indexOf('\n## ', after)
   const sectionEnd = nextIdx === -1 ? content.length : nextIdx
   const section = content.slice(after, sectionEnd).replace(/\s+$/, '')
   return content.slice(0, after) + section + `\n${line}\n` + content.slice(sectionEnd)
@@ -225,7 +236,7 @@ if (current === null) {
     `${basename(file)} has no front-matter status. Migrate it to the front-matter template before using /adr.`
   )
 }
-if (!content.includes('## Status history')) {
+if (historyIndex(content) === -1) {
   handledFailure(
     `${basename(file)} has no Status history section. Migrate it to the front-matter template before using /adr.`
   )
@@ -297,7 +308,7 @@ if (action === 'accept') {
       handledFailure(
         `ADR-${supersedesNum} is ${tcurrent}, not accepted; only an accepted ADR can be superseded.`
       )
-    if (!tcontent.includes('## Status history'))
+    if (historyIndex(tcontent) === -1)
       handledFailure(`ADR-${supersedesNum} has no Status history section; migrate it first.`)
     const thisId = adrId(file)
     let tnext = setStatus(tcontent, `superseded by ${thisId}`, date)

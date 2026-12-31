@@ -49,6 +49,10 @@ Guidance for the next entry:
 - `docs/design/design.md`, `prompts/design.md` and `tests/README.md` no longer claim that
   `spec-lint` checks fonts, enforces the anti-patterns or makes scenarios pass. It warns on
   six-digit hex colors under `src/`, and checks that cited `@AC-` ids exist. (#63)
+- `/adr accept`, `/adr reject` and `/adr deprecate` write their line inside
+  `## Status history` when an ADR keeps the template's comment. The comment names that
+  heading, so the line landed above the section. An ADR that has the comment but no section
+  is now reported as missing it. (#66)
 
 ## [0.2.0] - 2026-11-26
 
