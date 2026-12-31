@@ -6,7 +6,8 @@ prompt file is the source of truth for this phase - do not duplicate its content
 
 Usage: `/discover <capability>`. Facilitates an Example Mapping conversation for a capability
 - surfacing rules, concrete examples, and open questions - and captures the map in
-`docs/spec/behavior/discovery/<capability>.md`. Format-free and optional: it is the discussion
+`docs/spec/behavior/discovery/<capability>.md` or, in `sustain` mode, in the change's folder as
+`docs/changes/CHANGE-NNNN/discovery.md`. Format-free and optional: it is the discussion
 that later feeds `/acceptance` (Formulation). No scenarios, no code.
 
 Present the map as a proposal, resolve the open questions with the human, and stop before

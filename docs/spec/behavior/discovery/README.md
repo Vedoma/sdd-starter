@@ -1,7 +1,8 @@
 # Discovery — the conversation before the scenarios
 
 This directory holds the **residue of Discovery**, the first of the three behaviour
-practices:
+practices. In `sustain` mode a map lives in its change's folder instead, as
+`docs/changes/CHANGE-NNNN/discovery.md`.
 
 | Practice | Question it answers | Phase | Output |
 | --- | --- | --- | --- |

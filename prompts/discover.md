@@ -8,10 +8,14 @@ map is only its residue. You are the facilitator; the human owns domain truth.
 
 **Inputs.** `/discover <capability>`. Read `docs/product/brief.md` and the relevant user
 stories in `docs/product/prd.md`. If the brief or the stories for this capability are
-missing, say so and stop.
+missing, say so and stop. When the project has no PRD (`process.prd` is off in
+`sdd.config.yml`), work from the accepted brief plus the requirements or user stories the
+human gives you; if those are missing, ask for them instead of stopping, and never invent
+them.
 
 **Task.** Run **Example Mapping** for the capability and capture it in
-`docs/spec/behavior/discovery/<capability>.md` (see
+`docs/spec/behavior/discovery/<capability>.md` or, when `process.mode` is `sustain`, in the
+change's folder as `docs/changes/CHANGE-NNNN/discovery.md` (see
 [`discovery/README.md`](../docs/spec/behavior/discovery/README.md) for the format). For the
 story under discussion, surface four kinds of card:
 
