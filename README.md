@@ -112,7 +112,7 @@ by a tool-agnostic prompt (any agent: [`prompts/`](./prompts/)):
 |---|-------|---------|--------|
 | 1 | Idea | `/brief` | `docs/product/brief.md` |
 | 2 | Requirements | `/prd`, `/discover` | `docs/product/prd.md`, `docs/spec/behavior/discovery/*.md`, `docs/spec/behavior/journeys/*.feature` |
-| 3 | Specification | `/spec`, `/design`, `/acceptance` | `docs/spec/*.md`, `docs/design/design.md`, `docs/spec/behavior/*.feature` |
+| 3 | Specification | `/acceptance`, `/design`, `/spec` | `docs/spec/behavior/*.feature`, `docs/design/design.md`, `docs/spec/*.md` |
 | 4 | Decisions | `/adr` | `docs/adr/ADR-NNNN-*.md` |
 | 5 | Planning | `/plan` | `docs/plan/milestones.md`, `docs/plan/backlog.md` |
 | 6 | Implementation | `/implement TASK-XXX` | `src/`, `tests/` |
