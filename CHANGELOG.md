@@ -39,6 +39,7 @@ Guidance for the next entry:
   `sdd.config.yml` requires it) and fills in the date and owner in `SPEC_VERSION.md`, leaving
   the version at 0.1 and the status at Draft. Files that are already filled in stay as they
   are. `/plan` now describes the shape of a task, because the sample tasks are gone by then.
+  (#70)
 
 ### Added
 
