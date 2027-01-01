@@ -33,6 +33,12 @@ Guidance for the next entry:
 - The lifecycle tables in `AGENTS.md` and `README.md`, and the next step in
   `docs/product/prd.md`, list the Phase 3 commands in the order to run them: `/acceptance`,
   `/design`, then `/spec`. (#68)
+- The first time `/spec` fills in the technical spec, it also prepares the other files that
+  `spec-lint` starts checking at that moment, so its pull request passes without edits by hand.
+  It empties the template `docs/plan/backlog.md` (and `docs/plan/milestones.md`, when
+  `sdd.config.yml` requires it) and fills in the date and owner in `SPEC_VERSION.md`, leaving
+  the version at 0.1 and the status at Draft. Files that are already filled in stay as they
+  are. `/plan` now describes the shape of a task, because the sample tasks are gone by then.
 
 ### Added
 
