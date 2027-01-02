@@ -63,6 +63,14 @@ Guidance for the next entry:
   change cannot be relabelled. The `**Withdrawn:**` line is review-only, and a `Withdrawn`
   change left in `docs/changes/` still passes. Constitution C3 and C8 record this and stay
   `partial`. (#67)
+- `spec-lint` checks the successor of a superseded ADR. `superseded by ADR-NNNN` fails when no
+  other ADR has that number, or when that ADR is `proposed` or `rejected`, so a decision cannot be
+  retired in favour of one that was never written or never accepted. `/adr accept supersedes`
+  already leaves both ADRs in a state that passes. Constitution C4 records it and stays
+  `partial`. **If it fails after an upgrade,** correct the number in the old ADR and its registry
+  row, or restore the missing file. Accept a successor that is still `proposed` with `/adr accept`.
+  If it was `rejected`, name the ADR that did replace the old one, or correct the old one's
+  status. (#71)
 
 ### Fixed
 

@@ -39,6 +39,25 @@ test('a status outside the lifecycle fails, and so does superseded without a suc
   assert.match(lint({ files: project({ '0001': 'superseded' }, [row('0001', 'superseded')]) }).out, /has status 'superseded' - expected/)
 })
 
+test('the successor of a superseded ADR must be another ADR that exists', () => {
+  const by = (n) => lint({ files: project({ '0001': `superseded by ADR-${n}`, '0002': 'accepted' }, [row('0001', 'superseded', `ADR-${n}`), row('0002', 'accepted')]) })
+  assert.equal(by('0002').code, 0)
+  for (const n of ['0020', '0001', '0000']) {
+    const r = by(n)
+    assert.equal(r.code, 1, `ADR-${n}:\n${r.out}`)
+    assert.match(r.out, new RegExp(`ADR-0001-decision\\.md is superseded by ADR-${n}, but no other ADR has that number`))
+  }
+})
+
+test('a successor must have been accepted: proposed and rejected fail, later states pass', () => {
+  const successor = (status, listed = status, by = '') =>
+    lint({ files: project({ '0001': 'superseded by ADR-0002', '0002': status, '0003': 'accepted' }, [row('0001', 'superseded', 'ADR-0002'), row('0002', listed, by), row('0003', 'accepted')]) })
+  for (const status of ['proposed', 'rejected']) assert.match(successor(status).out, new RegExp(`superseded by ADR-0002, but ADR-0002-decision\\.md is ${status} - .* accept it \\(/adr accept\\), or correct the status of ADR-0001`))
+  for (const r of [successor('deprecated'), successor('superseded by ADR-0003', 'superseded', 'ADR-0003')]) assert.equal(r.code, 0, r.out)
+  // An unreadable status is reported once, on the successor itself.
+  assert.equal(errorLines(successor('banana').out).length, 1)
+})
+
 test('a PR that changes an ADR still proposed fails; outside a PR it does not', () => {
   const files = project({ '0001': 'proposed' }, [row('0001', 'proposed')])
   assert.equal(lint({ files }).code, 0)

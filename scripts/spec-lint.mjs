@@ -228,8 +228,10 @@ function activeChangeDirs() {
 // ---- 3. ADR registry: files <-> README rows agree; no ADR merges proposed (C4, C8) --
 // The Decision Registry is what people read; the front matter is what adr-status.yml writes.
 // A row that merely exists can say anything, so every ADR needs a row whose Status matches its
-// front-matter status, and every row needs its file (ADRs are never deleted). On a PR, no ADR
-// the PR touches may still be `proposed`: acceptance happens on the open PR (/adr accept),
+// front-matter status, and every row needs its file (ADRs are never deleted). A superseded ADR
+// names its successor, which must be another ADR here that was accepted: `/adr accept supersedes`
+// accepts the new one before it retires the old one, so no command leaves it otherwise. On a PR,
+// no ADR the PR touches may still be `proposed`: acceptance happens on the open PR (/adr accept),
 // before merge. Structural, so it runs in scaffold mode too.
 
 // Every row of every Markdown table in `md` whose header has all of `columns`, as an object
@@ -306,6 +308,14 @@ function lintAdrRegistry() {
         'C4',
         `docs/adr/README.md lists ${id} as "${listed.by ? `${listed.state} by ${listed.by}` : row.status}", but ${f} front matter says "${status}" - update the registry row (the /adr commands keep it in step)`
       )
+    if (file.state === 'superseded') {
+      const successor = files.find((s) => s !== f && s.startsWith(`${file.by}-`))
+      const { state } = adrState((successor && adrStatus(read(`${dir}/${successor}`))) || '')
+      if (!successor)
+        err('C4', `${dir}/${f} is superseded by ${file.by}, but no other ADR has that number (docs/adr/${file.by}-*.md) - fix the number, or restore the file`)
+      else if (state === 'proposed' || state === 'rejected')
+        err('C4', `${dir}/${f} is superseded by ${file.by}, but ${successor} is ${state} - only an accepted ADR can replace another: accept it (/adr accept), or correct the status of ${id}`)
+    }
   }
   for (const r of rows) {
     const id = (r.id.match(/ADR-\d{4}/) || [])[0]

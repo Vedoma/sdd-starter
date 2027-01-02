@@ -37,6 +37,8 @@ item) that keeps the decision from drifting.
   whose Status matches its front-matter `status` (for a superseded ADR, the row names the
   successor, in the Status cell or a Superseded By column), and every row has its file. The ID
   cell must say `ADR-NNNN`. `spec-lint` checks both directions.
+- **A successor is a real decision.** The ADR that a superseded one names must exist and must have
+  been accepted: `spec-lint` fails a successor that is missing, `proposed` or `rejected`.
 - Accepted ADRs are **immutable** - never edited after acceptance. To change a decision,
   add a new ADR and set `status: 'superseded by ADR-XXXX'` on the old one.
 - Deprecated and superseded ADRs stay in the index - never remove a row.
