@@ -68,7 +68,7 @@ Guidance for the next entry:
   retired in favour of one that was never written or never accepted. `/adr accept supersedes`
   already leaves both ADRs in a state that passes. Constitution C4 records it and stays
   `partial`. **If it fails after an upgrade,** correct the number in the old ADR and its registry
-  row, or restore the missing file.
+  row, or restore the missing file. (#71)
 
 ### Fixed
 
