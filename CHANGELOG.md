@@ -13,15 +13,6 @@ The scaffold's own principles are versioned separately in
 
 ## [Unreleased]
 
-### Changed
-
-- `/spec`, `/design`, `/acceptance` and `/discover` work without a PRD: when `process.prd` is
-  off they use the accepted brief plus the requirements or user stories you give them, and ask
-  for those when they are missing. With `prd` on, nothing changes. (#65)
-- In `sustain` mode `/discover` saves its map as `docs/changes/CHANGE-NNNN/discovery.md`, and
-  `/acceptance` looks for it there too. `spec-lint` rejected the old location outside a
-  delivery. New `.feature` files still go to `docs/spec/behavior/`. (#65)
-
 <!--
 Guidance for the next entry:
 
@@ -30,6 +21,25 @@ Guidance for the next entry:
 - On release, rename the [Unreleased] heading to the new version + date and start a
   fresh [Unreleased] block above it.
 -->
+
+### Changed
+
+- `/spec`, `/design`, `/acceptance` and `/discover` work without a PRD: when `process.prd` is
+  off they use the accepted brief plus the requirements or user stories you give them, and ask
+  for those when they are missing. With `prd` on, nothing changes. (#65)
+- In `sustain` mode `/discover` saves its map as `docs/changes/CHANGE-NNNN/discovery.md`, and
+  `/acceptance` looks for it there too. `spec-lint` rejected the old location outside a
+  delivery. New `.feature` files still go to `docs/spec/behavior/`. (#65)
+- The lifecycle tables in `AGENTS.md` and `README.md`, and the next step in
+  `docs/product/prd.md`, list the Phase 3 commands in the order to run them: `/acceptance`,
+  `/design`, then `/spec`. (#68)
+- The first time `/spec` fills in the technical spec, it also prepares the other files that
+  `spec-lint` starts checking at that moment, so its pull request passes without edits by hand.
+  It empties the template `docs/plan/backlog.md` (and `docs/plan/milestones.md`, when
+  `sdd.config.yml` requires it) and fills in the date and owner in `SPEC_VERSION.md`, leaving
+  the version at 0.1 and the status at Draft. Files that are already filled in stay as they
+  are. `/plan` now describes the shape of a task, because the sample tasks are gone by then.
+  (#70)
 
 ### Added
 

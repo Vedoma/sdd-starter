@@ -151,6 +151,10 @@ None yet.
 first Changelog row. Leave the version at `0.1` and the status at `Draft`. That file moves only
 when the spec is accepted.
 
+> **To update at the next release:** these two steps describe v0.2.0. After it, `/spec` prepares both
+> files itself, and `docs/plan/milestones.md` too when `sdd.config.yml` requires it. It asks you who
+> owns the spec. Check the result instead of editing the files by hand.
+
 ## What you get
 
 **Scenarios** that a human can read and a machine can run. From Pantry's `expiry.feature`:
