@@ -10,6 +10,8 @@ run, what you get, what you review, and what CI checks at that point.
 from nothing to a drafted brief, then sends you into the [Lifecycle](#lifecycle) pages for the
 detail.
 
+**Want to know why it works this way?** Read the [Concepts](#concepts).
+
 > **This folder documents the scaffold, not your project.** `spec-lint` never reads it,
 > and nothing in the lifecycle depends on it. When you adopt sdd-starter you can keep it as
 > a reference or delete it. See [Set up your project](./lifecycle/set-up.md).
@@ -51,15 +53,18 @@ Two pages apply whenever you need them:
 
 ### Concepts
 
-- The specification
-- The constitution and its Status column
-- Process modes: greenfield and sustain
-- What's mandatory: capabilities and process
-- Behaviour: Discovery, Formulation, Automation
-- Decisions (ADRs)
-- Changes and the archive
-- Humans in the loop
-- Agents and tools
+One page per idea. Each says what the idea is, why the scaffold works that way, what is checked, and
+what is left to you.
+
+- [The specification](./concepts/specification.md): the spec, not the code, is the truth
+- [The constitution](./concepts/constitution.md): which rules are enforced, and which are up to you
+- [Process modes](./concepts/process-modes.md): one for building the first version, one for the product in use
+- [What's mandatory](./concepts/required-documents.md): the documents your project needs, and why
+- [Behaviour](./concepts/behaviour.md): Discovery, Formulation and Automation
+- [Decisions (ADRs)](./concepts/decisions.md): why ADRs exist and never change
+- [Changes and the archive](./concepts/changes.md): how the spec stays true while you build something new
+- [Humans in the loop](./concepts/humans-in-the-loop.md): where an agent has to stop, and what stops it
+- [Agents and tools](./concepts/agents-and-tools.md): one set of rules for every agent
 
 ### Reference
 
