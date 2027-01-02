@@ -78,6 +78,9 @@ Guidance for the next entry:
   `## Status history` when an ADR keeps the template's comment. The comment names that
   heading, so the line landed above the section. An ADR that has the comment but no section
   is now reported as missing it. (#66)
+- `docs/changes/README.md` and the `spec-lint` error no longer say that a new `.feature` file must
+  land with the change whose tasks cite it. The check accepts any active change, so whether it is
+  the right one is for review. The check itself is the same. (#72)
 
 ## [0.2.0] - 2026-11-26
 

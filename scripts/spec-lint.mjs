@@ -523,8 +523,9 @@ function lintProcessMode() {
     // deleted path does not count: removing some other change does not deliver one. The one
     // exception is a change's new scenarios: behaviour is specified before it is built (C10), so
     // a *.feature file the PR adds under docs/spec/behavior/ may land ahead of delivery, in a PR
-    // that also works on an active change. Editing or deleting an accepted scenario, or any other
-    // file there, still waits for delivery like the rest of the spec.
+    // that also works on an active change. Any active change will do: whether it is the one the
+    // scenario belongs to, and whether its tasks cite it, is review-only. Editing or deleting an
+    // accepted scenario, or any other file there, still waits for delivery like the rest of the spec.
     // Withdrawing a change archives it too, but folds nothing in, so it never counts as delivery.
     // That holds even for deleting a scenario the withdrawn change landed early: nothing spec-lint
     // can see says whose scenario a deleted file was - its content is gone, and the change's own
@@ -541,7 +542,7 @@ function lintProcessMode() {
       const shown = specEdits.slice(0, 3).join(', ') + (specEdits.length > 3 ? `, +${specEdits.length - 3} more` : '')
       err(
         'C3',
-        `this PR edits the living spec (${shown}) without delivering a change - in sustain mode docs/spec/** changes only in the PR that folds a change's delta in and moves it to docs/changes/archive/ (docs/changes/README.md, "Deliver"); only a new scenario file (docs/spec/behavior/*.feature, added by this PR) may land earlier, together with its active change${
+        `this PR edits the living spec (${shown}) without delivering a change - in sustain mode docs/spec/** changes only in the PR that folds a change's delta in and moves it to docs/changes/archive/ (docs/changes/README.md, "Deliver"); only a new scenario file (docs/spec/behavior/*.feature, added by this PR) may land earlier, in a PR that also touches an active change${
           withdrawn.length
             ? `. Withdrawing ${withdrawn.join(', ')} is not a delivery: leave docs/spec/** as it is, and remove a scenario it landed early in the next PR that delivers a change`
             : ''

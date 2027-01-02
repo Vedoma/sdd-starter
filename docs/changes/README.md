@@ -71,9 +71,10 @@ holds the project to exactly one:
   move its `CHANGE-NNNN/` directory to `archive/` in the same pull request (moving it there as
   `Withdrawn` does not count). The exception is a change's *new* scenarios: behaviour is
   specified before it is built (constitution C10), so a
-  `docs/spec/behavior/*.feature` file the pull request adds may land earlier, together with the
-  active change whose tasks cite it. Editing or deleting an accepted scenario waits for delivery
-  like the rest of the spec.
+  `docs/spec/behavior/*.feature` file the pull request adds may land earlier, if the pull request
+  also touches an active change. `spec-lint` accepts any active change: that it is the right one,
+  and that its tasks cite the scenario, is for review. Editing or deleting an accepted scenario
+  waits for delivery like the rest of the spec.
 
 Switch `greenfield` → `sustain` deliberately, in its own pull request, after the pull request
 that accepts the spec has merged. There is no way back: archived changes under `greenfield`
