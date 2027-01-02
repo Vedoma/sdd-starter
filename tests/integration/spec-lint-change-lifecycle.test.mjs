@@ -74,6 +74,14 @@ test("a change's new scenario file may land before delivery, with the active cha
   }
   for (const [name, pr] of Object.entries(blocked))
     assert.match(run({ files, ...pr }).out, /edits the living spec .* without delivering a change/, name)
+  assert.match(run({ files, ...blocked['a new scenario with no change'] }).out, /may land earlier, in a PR that also touches an active change/)
+})
+
+test('known gap (C3): a new scenario may land with any active change, even one that does not cite it', () => {
+  const scenario = 'docs/spec/behavior/login.feature'
+  const files = { ...active('Proposed'), [scenario]: 'Feature: Login\n\n  @AC-login-1\n  Scenario: Sign in\n    Then it works\n' }
+  const r = run({ files, changed: [scenario, 'docs/changes/CHANGE-0001/proposal.md'], added: [scenario] })
+  assert.equal(r.code, 0, r.out)
 })
 
 test('a Delivered change outside archive/, and an archived change never delivered or never cited, fail', () => {
