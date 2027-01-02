@@ -52,7 +52,7 @@ test('the successor of a superseded ADR must be another ADR that exists', () => 
 test('a successor must have been accepted: proposed and rejected fail, later states pass', () => {
   const successor = (status, listed = status, by = '') =>
     lint({ files: project({ '0001': 'superseded by ADR-0002', '0002': status, '0003': 'accepted' }, [row('0001', 'superseded', 'ADR-0002'), row('0002', listed, by), row('0003', 'accepted')]) })
-  for (const status of ['proposed', 'rejected']) assert.match(successor(status).out, new RegExp(`superseded by ADR-0002, but ADR-0002-decision\\.md is ${status}`))
+  for (const status of ['proposed', 'rejected']) assert.match(successor(status).out, new RegExp(`superseded by ADR-0002, but ADR-0002-decision\\.md is ${status} - .* accept it \\(/adr accept\\), or correct the status of ADR-0001`))
   for (const r of [successor('deprecated'), successor('superseded by ADR-0003', 'superseded', 'ADR-0003')]) assert.equal(r.code, 0, r.out)
   // An unreadable status is reported once, on the successor itself.
   assert.equal(errorLines(successor('banana').out).length, 1)

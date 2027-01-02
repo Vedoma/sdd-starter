@@ -314,7 +314,7 @@ function lintAdrRegistry() {
       if (!successor)
         err('C4', `${dir}/${f} is superseded by ${file.by}, but no other ADR has that number (docs/adr/${file.by}-*.md) - fix the number, or restore the file`)
       else if (state === 'proposed' || state === 'rejected')
-        err('C4', `${dir}/${f} is superseded by ${file.by}, but ${successor} is ${state} - only an accepted ADR can replace another (/adr accept supersedes ${id} marks both)`)
+        err('C4', `${dir}/${f} is superseded by ${file.by}, but ${successor} is ${state} - only an accepted ADR can replace another: accept it (/adr accept), or correct the status of ${id}`)
     }
   }
   for (const r of rows) {
