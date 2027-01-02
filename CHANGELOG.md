@@ -80,7 +80,7 @@ Guidance for the next entry:
   is now reported as missing it. (#66)
 - `docs/changes/README.md` and the `spec-lint` error no longer say that a new `.feature` file must
   land with the change whose tasks cite it. The check accepts any active change, so whether it is
-  the right one is for review. The check itself is the same.
+  the right one is for review. The check itself is the same. (#72)
 
 ## [0.2.0] - 2026-11-26
 
